@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Subjects | Admin | Online Quiz and Exam Platform</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- fixed top bar -->
+  <header class="topbar">
+    <div class="brand">Online Quiz &amp; Exam Platform<small>Admin Role</small></div>
+    <a class="logout" href="login.html">Logout</a>
+  </header>
+
+  <!-- fixed sidebar -->
+  <nav class="sidebar">
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-users.html">Users</a>
+      <a href="admin-requests.html">Instructor Requests<span class="count" id="pendingCount"></span></a>
+      <a href="admin-subjects.html" class="active">Subjects</a>
+      <a href="admin-courses.html">Courses</a>
+      <a href="admin-reports.html">Integrity Reports<span class="count" id="reportCount"></span></a>
+      <a href="admin-announcements.html">Announcements</a>
+      <button type="button" class="reset" onclick="resetData()">Reset demo data</button>
+  </nav>
+
+  <!-- page content -->
+  <main class="content">
+
+    <div class="page-head">
+      <div>
+        <h1>Manage Subjects</h1>
+        <p class="sub">Subjects group the courses of the platform.</p>
+      </div>
+      <button type="button" class="btn" onclick="openAddSubject()">+ Add Subject</button>
+    </div>
+
+    <section class="card">
+      <div class="toolbar">
+        <input type="text" id="searchBox" placeholder="Search subjects..." oninput="renderSubjects()">
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Courses</th><th>Actions</th></tr></thead>
+          <tbody id="subjectTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="subjectModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+      <h2 id="subjectModalTitle">Add New Subject</h2>
+      <form id="subjectForm" onsubmit="return validateSubjectForm()">
+        <fieldset>
+          <legend>Subject details</legend>
+          <div class="field">
+            <label for="subjectName">Subject name</label>
+            <input type="text" id="subjectName" name="name" required minlength="3" maxlength="40">
+            <span class="error" id="subjectNameError"></span>
+          </div>
+          <div class="field">
+            <label for="subjectDescription">Description</label>
+            <textarea id="subjectDescription" name="description" required maxlength="150"></textarea>
+            <span class="error" id="subjectDescriptionError"></span>
+            <div class="hint">Up to 150 characters.</div>
+          </div>
+        </fieldset>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" onclick="closeModal('subjectModal')">Cancel</button>
+          <button type="submit" class="btn">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin-common.js"></script>
+  <script src="js/admin-subjects.js"></script>
+</body>
+</html>

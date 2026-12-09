@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements | Admin | Online Quiz and Exam Platform</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- fixed top bar -->
+  <header class="topbar">
+    <div class="brand">Online Quiz &amp; Exam Platform<small>Admin Role</small></div>
+    <a class="logout" href="login.html">Logout</a>
+  </header>
+
+  <!-- fixed sidebar -->
+  <nav class="sidebar">
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-users.html">Users</a>
+      <a href="admin-requests.html">Instructor Requests<span class="count" id="pendingCount"></span></a>
+      <a href="admin-subjects.html">Subjects</a>
+      <a href="admin-courses.html">Courses</a>
+      <a href="admin-reports.html">Integrity Reports<span class="count" id="reportCount"></span></a>
+      <a href="admin-announcements.html" class="active">Announcements</a>
+      <button type="button" class="reset" onclick="resetData()">Reset demo data</button>
+  </nav>
+
+  <!-- page content -->
+  <main class="content">
+
+    <div class="page-head">
+      <div>
+        <h1>Platform Announcements</h1>
+        <p class="sub">Publish messages for everyone or for one group of users.</p>
+      </div>
+      <button type="button" class="btn" onclick="openAddAnnouncement()">+ New Announcement</button>
+    </div>
+
+    <section class="card">
+      <div class="toolbar" style="margin-bottom: 0;">
+        <input type="text" id="searchBox" placeholder="Search announcements..." oninput="renderAnnouncements()">
+        <select id="audienceFilter" onchange="renderAnnouncements()">
+          <option value="any">All audiences</option>
+          <option value="all">Everyone</option>
+          <option value="instructors">Instructors</option>
+          <option value="tas">TAs</option>
+          <option value="students">Students</option>
+        </select>
+        <select id="statusFilter" onchange="renderAnnouncements()">
+          <option value="all">All statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="result-count" id="resultCount"></p>
+    <div class="ann-list" id="announcementList"></div>
+
+  </main>
+
+  <div class="modal-overlay" id="announcementModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="announcementModalTitle">
+      <h2 id="announcementModalTitle">New Announcement</h2>
+      <form id="announcementForm" onsubmit="return validateAnnouncementForm()">
+        <fieldset>
+          <legend>Announcement</legend>
+
+          <div class="field">
+            <label for="announcementTitle">Title</label>
+            <input type="text" id="announcementTitle" name="title" required minlength="5" maxlength="80">
+            <span class="error" id="announcementTitleError"></span>
+          </div>
+
+          <div class="field">
+            <label for="announcementBody">Message</label>
+            <textarea id="announcementBody" name="body" required minlength="10" oninput="updateBodyCounter()"></textarea>
+            <span class="error" id="announcementBodyError"></span>
+            <div class="hint" id="bodyCounter">0 / 500 characters</div>
+          </div>
+
+          <div class="field">
+            <label for="announcementAudience">Audience</label>
+            <select id="announcementAudience" name="audience" required>
+              <option value="all">Everyone</option>
+              <option value="instructors">Instructors</option>
+              <option value="tas">TAs</option>
+              <option value="students">Students</option>
+            </select>
+            <span class="error" id="announcementAudienceError"></span>
+          </div>
+
+          <div class="field">
+            <label>Status</label>
+            <div class="radio-row">
+              <input type="radio" id="annPublished" name="announcementStatus" value="published" checked>
+              <label for="annPublished">Publish now</label>
+              <input type="radio" id="annDraft" name="announcementStatus" value="draft">
+              <label for="annDraft">Save as draft</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" onclick="closeModal('announcementModal')">Cancel</button>
+          <button type="submit" class="btn">Save Announcement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin-common.js"></script>
+  <script src="js/admin-announcements.js"></script>
+</body>
+</html>

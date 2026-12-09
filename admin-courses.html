@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Courses | Admin | Online Quiz and Exam Platform</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- fixed top bar -->
+  <header class="topbar">
+    <div class="brand">Online Quiz &amp; Exam Platform<small>Admin Role</small></div>
+    <a class="logout" href="login.html">Logout</a>
+  </header>
+
+  <!-- fixed sidebar -->
+  <nav class="sidebar">
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-users.html">Users</a>
+      <a href="admin-requests.html">Instructor Requests<span class="count" id="pendingCount"></span></a>
+      <a href="admin-subjects.html">Subjects</a>
+      <a href="admin-courses.html" class="active">Courses</a>
+      <a href="admin-reports.html">Integrity Reports<span class="count" id="reportCount"></span></a>
+      <a href="admin-announcements.html">Announcements</a>
+      <button type="button" class="reset" onclick="resetData()">Reset demo data</button>
+  </nav>
+
+  <!-- page content -->
+  <main class="content">
+
+    <div class="page-head">
+      <div>
+        <h1>Manage Courses</h1>
+        <p class="sub">Create, edit, archive and delete courses of all instructors.</p>
+      </div>
+      <button type="button" class="btn" onclick="openAddCourse()">+ Add Course</button>
+    </div>
+
+    <section class="card">
+      <div class="toolbar">
+        <input type="text" id="searchBox" placeholder="Search by course or instructor..." oninput="renderCourses()">
+        <select id="subjectFilter" onchange="renderCourses()"></select>
+        <select id="statusFilter" onchange="renderCourses()">
+          <option value="all">All statuses</option>
+          <option value="draft">Draft</option>
+          <option value="active">Active</option>
+          <option value="archived">Archived</option>
+        </select>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>ID</th><th>Course</th><th>Subject</th><th>Instructor</th><th>Enrolment</th><th>Students</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="courseTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="courseModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+      <h2 id="courseModalTitle">Add New Course</h2>
+      <form id="courseForm" onsubmit="return validateCourseForm()">
+        <fieldset>
+          <legend>Course details</legend>
+
+          <div class="field">
+            <label for="courseTitle">Course title</label>
+            <input type="text" id="courseTitle" name="title" required minlength="5" maxlength="80" placeholder="e.g. CSC 3215 Web Technologies">
+            <span class="error" id="courseTitleError"></span>
+          </div>
+
+          <div class="field">
+            <label for="courseSubject">Subject</label>
+            <select id="courseSubject" name="subject" required></select>
+            <span class="error" id="courseSubjectError"></span>
+          </div>
+
+          <div class="field">
+            <label for="courseInstructor">Instructor</label>
+            <select id="courseInstructor" name="instructor" required></select>
+            <span class="error" id="courseInstructorError"></span>
+            <div class="hint">Only approved, active instructors can be chosen.</div>
+          </div>
+
+          <div class="field">
+            <label>Enrolment type</label>
+            <div class="radio-row">
+              <input type="radio" id="enrollOpen" name="courseEnrollment" value="open" checked>
+              <label for="enrollOpen">Open</label>
+              <input type="radio" id="enrollApproval" name="courseEnrollment" value="approval">
+              <label for="enrollApproval">Approval-based</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="courseStatus">Status</label>
+            <select id="courseStatus" name="status">
+              <option value="draft">Draft</option>
+              <option value="active">Active</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" onclick="closeModal('courseModal')">Cancel</button>
+          <button type="submit" class="btn">Save Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin-common.js"></script>
+  <script src="js/admin-courses.js"></script>
+</body>
+</html>

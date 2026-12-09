@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Admin | Online Quiz and Exam Platform</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- fixed top bar -->
+  <header class="topbar">
+    <div class="brand">Online Quiz &amp; Exam Platform<small>Admin Role</small></div>
+    <a class="logout" href="login.html">Logout</a>
+  </header>
+
+  <!-- fixed sidebar -->
+  <nav class="sidebar">
+      <a href="admin-dashboard.html" class="active">Dashboard</a>
+      <a href="admin-users.html">Users</a>
+      <a href="admin-requests.html">Instructor Requests<span class="count" id="pendingCount"></span></a>
+      <a href="admin-subjects.html">Subjects</a>
+      <a href="admin-courses.html">Courses</a>
+      <a href="admin-reports.html">Integrity Reports<span class="count" id="reportCount"></span></a>
+      <a href="admin-announcements.html">Announcements</a>
+      <button type="button" class="reset" onclick="resetData()">Reset demo data</button>
+  </nav>
+
+  <!-- page content -->
+  <main class="content">
+
+    <div class="page-head">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p class="sub">Welcome, Admin.</p>
+      </div>
+    </div>
+
+    <section class="stat-grid">
+      <a class="stat-card" href="admin-users.html"><div class="label">Total Users</div><div class="value" id="statUsers">0</div></a>
+      <a class="stat-card" href="admin-requests.html"><div class="label">Pending Instructors</div><div class="value" id="statPending">0</div></a>
+      <a class="stat-card" href="admin-courses.html"><div class="label">Active Courses</div><div class="value" id="statCourses">0</div></a>
+      <a class="stat-card" href="admin-reports.html"><div class="label">Open Integrity Reports</div><div class="value" id="statReports">0</div></a>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <h2>Pending Instructor Requests</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Name</th><th>Department</th><th>Requested</th><th>Action</th></tr></thead>
+            <tbody id="pendingBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recent Announcements</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Title</th><th>Status</th></tr></thead>
+            <tbody id="announcementBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <section class="card">
+        <h2>Open Integrity Reports</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Student</th><th>Reason</th><th>Severity</th></tr></thead>
+            <tbody id="openReportsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Users by Role</h2>
+        <table class="data">
+          <thead><tr><th>Role</th><th>Accounts</th></tr></thead>
+          <tbody id="roleBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="js/admin-common.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

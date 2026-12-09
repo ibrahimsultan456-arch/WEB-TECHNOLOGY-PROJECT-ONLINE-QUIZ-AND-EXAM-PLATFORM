@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users | Admin | Online Quiz and Exam Platform</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- fixed top bar -->
+  <header class="topbar">
+    <div class="brand">Online Quiz &amp; Exam Platform<small>Admin Role</small></div>
+    <a class="logout" href="login.html">Logout</a>
+  </header>
+
+  <!-- fixed sidebar -->
+  <nav class="sidebar">
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-users.html" class="active">Users</a>
+      <a href="admin-requests.html">Instructor Requests<span class="count" id="pendingCount"></span></a>
+      <a href="admin-subjects.html">Subjects</a>
+      <a href="admin-courses.html">Courses</a>
+      <a href="admin-reports.html">Integrity Reports<span class="count" id="reportCount"></span></a>
+      <a href="admin-announcements.html">Announcements</a>
+      <button type="button" class="reset" onclick="resetData()">Reset demo data</button>
+  </nav>
+
+  <!-- page content -->
+  <main class="content">
+
+    <div class="page-head">
+      <div>
+        <h1>Manage Users</h1>
+        <p class="sub">Create, view, edit, activate / deactivate and delete accounts of all roles.</p>
+      </div>
+      <button type="button" class="btn" onclick="openAddUser()">+ Add User</button>
+    </div>
+
+    <section class="card">
+      <div class="toolbar">
+        <input type="text" id="searchBox" placeholder="Search by name or e-mail..." oninput="renderUsers()">
+        <select id="roleFilter" onchange="renderUsers()">
+          <option value="all">All roles</option>
+          <option value="admin">Admin</option>
+          <option value="instructor">Instructor</option>
+          <option value="ta">TA</option>
+          <option value="student">Student</option>
+        </select>
+        <select id="statusFilter" onchange="renderUsers()">
+          <option value="all">All statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>ID</th><th>User</th><th>Role</th><th>Status</th><th>Approval</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add / Edit user pop-up -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+      <h2 id="userModalTitle">Add New User</h2>
+      <form id="userForm" onsubmit="return validateUserForm()">
+        <fieldset>
+          <legend>Account details</legend>
+
+          <div class="field">
+            <label for="userName">Full name</label>
+            <input type="text" id="userName" name="name" required minlength="3" maxlength="60">
+            <span class="error" id="userNameError"></span>
+          </div>
+
+          <div class="field">
+            <label for="userEmail">E-mail</label>
+            <input type="email" id="userEmail" name="email" required>
+            <span class="error" id="userEmailError"></span>
+          </div>
+
+          <div class="field">
+            <label for="userRole">Role</label>
+            <select id="userRole" name="role" required>
+              <option value="">-- Select role --</option>
+              <option value="ta">Teaching Assistant (TA)</option>
+              <option value="instructor">Instructor</option>
+              <option value="student">Student</option>
+              <option value="admin">Admin</option>
+            </select>
+            <span class="error" id="userRoleError"></span>
+          </div>
+
+          <div class="field">
+            <label for="userDepartment">Department</label>
+            <input type="text" id="userDepartment" name="department" required maxlength="40">
+            <span class="error" id="userDepartmentError"></span>
+          </div>
+
+          <div class="field">
+            <label for="userPassword">Password</label>
+            <input type="password" id="userPassword" name="password" minlength="8">
+            <span class="error" id="userPasswordError"></span>
+          </div>
+
+          <div class="field">
+            <label for="userConfirm">Confirm password</label>
+            <input type="password" id="userConfirm" name="confirm">
+            <span class="error" id="userConfirmError"></span>
+            <div class="hint" id="passwordHint"></div>
+          </div>
+
+          <div class="field">
+            <label>Account status</label>
+            <div class="radio-row">
+              <input type="radio" id="statusActive" name="userStatus" value="active" checked>
+              <label for="statusActive">Active</label>
+              <input type="radio" id="statusInactive" name="userStatus" value="inactive">
+              <label for="statusInactive">Inactive</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" onclick="closeModal('userModal')">Cancel</button>
+          <button type="submit" class="btn">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin-common.js"></script>
+  <script src="js/admin-users.js"></script>
+</body>
+</html>
